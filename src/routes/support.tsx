@@ -7,7 +7,11 @@ export const Route = createFileRoute("/support")({
   head: () => ({
     meta: [
       { title: "Support · Graywork" },
-      { name: "description", content: "Reach the Graywork team for help with facility management, onboarding and technical support." },
+      {
+        name: "description",
+        content:
+          "Reach the Graywork team for help with facility management, onboarding and technical support.",
+      },
     ],
   }),
   component: Support,
@@ -103,10 +107,7 @@ function Support() {
         </div>
         <ul className="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)]">
           {FAQS.map((f, i) => (
-            <li
-              key={f.q}
-              className={i !== FAQS.length - 1 ? "border-b border-border" : ""}
-            >
+            <li key={f.q} className={i !== FAQS.length - 1 ? "border-b border-border" : ""}>
               <details className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 font-medium">
                   {f.q}

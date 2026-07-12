@@ -1,17 +1,30 @@
-import { Link, useRouterState, type LinkProps } from "@tanstack/react-router";
+import { Link, useRouterState, type LinkProps, useNavigate } from "@tanstack/react-router";
 import {
   LayoutDashboard,
   ClipboardList,
   PlusSquare,
   Bell,
-  LifeBuoy,
+  Headset,
   Search,
   Menu,
+  UserPlus,
+  LogOut,
+  Users,
+  BedDouble,
+  Utensils,
+  ShieldCheck,
+  ClipboardCheck,
+  Wrench,
+  Boxes,
+  BellRing,
+  ClipboardPlus,
+  Scan,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { GrayworkLogo } from "./graywork-logo";
-import { currentUser, alerts } from "@/lib/mock-data";
+import { useAuth } from "@/hooks/use-auth";
+import { alerts } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import {
   Sheet,
@@ -25,19 +38,89 @@ import { Button } from "@/components/ui/button";
 type NavItem = {
   label: string;
   to: LinkProps["to"];
+  search?: Record<string, string>;
   icon: React.ComponentType<{ className?: string }>;
+  roleConstraint?: ("Facility Manager" | "Worker" | "Guest" | "Security")[];
 };
 
 const NAV: NavItem[] = [
-  { label: "Overview", to: "/", icon: LayoutDashboard },
-  { label: "Work Orders", to: "/work-orders", icon: ClipboardList },
-  { label: "Create Order", to: "/create-order", icon: PlusSquare },
-  { label: "Alerts", to: "/alerts", icon: Bell },
-  { label: "Support", to: "/support", icon: LifeBuoy },
+  { label: "Overview", to: "/", icon: LayoutDashboard, roleConstraint: ["Facility Manager", "Worker"] },
+  {
+    label: "Gate Control",
+    to: "/gate-portal",
+    icon: Scan,
+    roleConstraint: ["Security"],
+  },
+  {
+    label: "Guest Portal",
+    to: "/guest-dashboard",
+    icon: Utensils,
+    roleConstraint: ["Guest"],
+  },
+  {
+    label: "Room Service",
+    to: "/guest-dashboard",
+    search: { action: "service" },
+    icon: BellRing,
+    roleConstraint: ["Guest"],
+  },
+  {
+    label: "Report Issue",
+    to: "/guest-dashboard",
+    search: { action: "issue" },
+    icon: ClipboardPlus,
+    roleConstraint: ["Guest"],
+  },
+  { label: "Work Orders", to: "/work-orders", icon: ClipboardList, roleConstraint: ["Facility Manager", "Worker"] },
+  {
+    label: "Personnel",
+    to: "/personnel",
+    icon: Users,
+    roleConstraint: ["Facility Manager"],
+  },
+  {
+    label: "Rooms",
+    to: "/rooms",
+    icon: BedDouble,
+    roleConstraint: ["Facility Manager"],
+  },
+  {
+    label: "Guests",
+    to: "/guests",
+    icon: UserPlus,
+    roleConstraint: ["Facility Manager"],
+  },
+  {
+    label: "Visitors",
+    to: "/visitors",
+    icon: ShieldCheck,
+    roleConstraint: ["Facility Manager"],
+  },
+  {
+    label: "Housekeeping",
+    to: "/housekeeping",
+    icon: ClipboardCheck,
+    roleConstraint: ["Facility Manager"],
+  },
+  {
+    label: "Maintenance",
+    to: "/maintenance",
+    icon: Wrench,
+    roleConstraint: ["Facility Manager"],
+  },
+  {
+    label: "Inventory",
+    to: "/inventory",
+    icon: Boxes,
+    roleConstraint: ["Facility Manager"],
+  },
+  { label: "Alerts", to: "/alerts", icon: Bell, roleConstraint: ["Facility Manager", "Worker"] },
+  { label: "Support", to: "/support", icon: Headset },
 ];
 
 function useActivePath() {
-  return useRouterState({ select: (r) => r.location.pathname });
+  const state = useRouterState();
+  return state.location.pathname;
 }
 
 function NavRow({
@@ -55,6 +138,7 @@ function NavRow({
   return (
     <Link
       to={item.to}
+      search={item.search as any}
       onClick={onClick}
       className={cn(
         "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
@@ -70,36 +154,58 @@ function NavRow({
           {badge}
         </span>
       ) : null}
-      {active && !badge && (
-        <span className="ml-auto h-1.5 w-1.5 rounded-full bg-sidebar-primary" />
-      )}
+      {active && !badge && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-sidebar-primary" />}
     </Link>
   );
 }
 
 function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
   const path = useActivePath();
-  const criticalAlerts = alerts.filter((a) => a.severity === "critical").length;
+  const { user, logout, isLoggedIn } = useAuth();
+  const navigate = useNavigate();
+
+  const role = user?.role || "Facility Manager";
+  const state = useRouterState();
+  const actionParam = (state.location.search as any)?.action;
+  const activeNav = NAV.filter((item) => !item.roleConstraint || item.roleConstraint.includes(role));
+  const criticalAlerts = alerts.filter((a) => a.severity !== "info").length;
 
   return (
     <aside className="flex h-full w-full flex-col bg-sidebar text-sidebar-foreground">
       <div className="px-5 pt-6 pb-5">
-        <GrayworkLogo tone="light" />
+        <Link to="/">
+          <GrayworkLogo tone="light" />
+        </Link>
       </div>
 
       <div className="px-3">
         <div className="rounded-xl bg-sidebar-accent/60 p-3">
           <div className="flex items-center gap-3">
             <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sidebar-primary text-sm font-bold text-sidebar-primary-foreground">
-              {currentUser.avatarInitials}
+              {user?.avatarInitials || "AO"}
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-sidebar-foreground">
-                {currentUser.firstName} {currentUser.lastName}
+                {user ? `${user.firstName} ${user.lastName}` : "Amaka Okoye"}
               </p>
-              <p className="truncate text-xs text-sidebar-foreground/60">{currentUser.role}</p>
+              <p className="truncate text-xs text-sidebar-foreground/60">{role}</p>
             </div>
           </div>
+          {isLoggedIn && (
+            <div className="mt-3 flex gap-2 border-t border-sidebar-border/40 pt-2.5">
+              <button
+                onClick={() => {
+                  logout();
+                  navigate({ to: "/" });
+                }}
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-sidebar-accent px-2 py-1.5 text-[10.5px] font-medium transition-colors hover:bg-sidebar-accent/80"
+                title="Log Out"
+              >
+                <LogOut className="h-3 w-3" />
+                <span>Sign out</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -107,11 +213,11 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
         <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-sidebar-foreground/40">
           Workspace
         </p>
-        {NAV.map((item) => (
+        {activeNav.map((item) => (
           <NavRow
             key={item.label}
             item={item}
-            active={path === item.to}
+            active={path === item.to && (item.search ? actionParam === item.search.action : !actionParam)}
             onClick={onNavigate}
             badge={item.to === "/alerts" ? criticalAlerts : undefined}
           />
@@ -141,38 +247,71 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
 
 function BottomNav() {
   const path = useActivePath();
-  const items = NAV;
+  const { user } = useAuth();
+  const role = user?.role || "Facility Manager";
+  const state = useRouterState();
+  const actionParam = (state.location.search as any)?.action;
+
+  // Keep bottom navigation spacious (filter down to core shortcuts)
+  const activeNav = NAV.filter(
+    (item) =>
+      (!item.roleConstraint || item.roleConstraint.includes(role)) &&
+      (item.label === "Overview" ||
+        item.label === "Guest Portal" ||
+        item.label === "Room Service" ||
+        item.label === "Report Issue" ||
+        item.label === "Work Orders" ||
+        item.label === "Alerts" ||
+        item.label === "Support"),
+  );
+
+  const criticalAlerts = alerts.filter((a) => a.severity !== "info").length;
+  const gridColsClass = activeNav.length === 5 ? "grid-cols-5" : "grid-cols-4";
+
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur lg:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <ul className="grid grid-cols-5">
-        {items.map((item) => {
+      <ul className={cn("grid", gridColsClass)}>
+        {activeNav.map((item) => {
           const Icon = item.icon;
-          const active = path === item.to;
-          const isCreate = item.to === "/create-order";
+          const active = path === item.to && (item.search ? actionParam === item.search.action : !actionParam);
           return (
             <li key={item.label} className="flex justify-center">
               <Link
                 to={item.to}
+                search={item.search as any}
                 className={cn(
-                  "flex w-full flex-col items-center gap-1 py-2 text-[10px] font-medium",
+                  "flex w-full flex-col items-center gap-1 py-2 text-[10px] font-medium transition-colors",
                   active ? "text-primary" : "text-muted-foreground",
                 )}
               >
-                {isCreate ? (
+                {active ? (
                   <span
                     className={cn(
-                      "grid h-9 w-9 place-items-center rounded-full shadow-md -mt-4 transition-transform",
-                      "bg-gradient-to-br from-accent to-[oklch(0.72_0.17_55)] text-accent-foreground",
-                      active && "scale-105",
+                      "grid h-9 w-9 place-items-center rounded-full shadow-md -mt-4 transition-all duration-300",
+                      "bg-gradient-to-br from-accent to-[oklch(0.72_0.17_55)] text-accent-foreground scale-105",
                     )}
                   >
-                    <Icon className="h-5 w-5" />
+                    <div className="relative">
+                      <Icon className="h-5 w-5 stroke-[2.4]" />
+                      {item.to === "/alerts" && criticalAlerts > 0 && (
+                        <span className="absolute -right-1.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[8px] font-bold text-destructive-foreground">
+                          {criticalAlerts}
+                        </span>
+                      )}
+                    </div>
                   </span>
                 ) : (
-                  <Icon className={cn("h-5 w-5", active && "stroke-[2.4]")} />
+                  <div className="relative py-1">
+                    <Icon className="h-5 w-5" />
+                    {item.to === "/alerts" && criticalAlerts > 0 && (
+                      <span className="absolute -right-1.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[8px] font-bold text-destructive-foreground">
+                        {criticalAlerts}
+                      </span>
+                    )}
+                  </div>
                 )}
                 <span className="truncate">{item.label.split(" ")[0]}</span>
               </Link>
@@ -186,6 +325,8 @@ function BottomNav() {
 
 export function AppShell({ children, title }: { children: ReactNode; title?: string }) {
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
+
   return (
     <div className="min-h-screen w-full bg-background">
       {/* Desktop sidebar */}
@@ -207,7 +348,10 @@ export function AppShell({ children, title }: { children: ReactNode; title?: str
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-72 border-0 bg-sidebar p-0 text-sidebar-foreground">
+            <SheetContent
+              side="left"
+              className="w-72 border-0 bg-sidebar p-0 text-sidebar-foreground"
+            >
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <SheetDescription className="sr-only">Main app navigation</SheetDescription>
               <SidebarInner onNavigate={() => setOpen(false)} />
@@ -215,7 +359,9 @@ export function AppShell({ children, title }: { children: ReactNode; title?: str
           </Sheet>
 
           <div className="flex items-center gap-2 lg:hidden">
-            <GrayworkLogo showWordmark />
+            <Link to="/">
+              <GrayworkLogo showWordmark />
+            </Link>
           </div>
 
           {title && (
@@ -233,7 +379,7 @@ export function AppShell({ children, title }: { children: ReactNode; title?: str
             </button>
             <Link
               to="/alerts"
-              className="relative grid h-9 w-9 place-items-center rounded-full border border-border bg-card"
+              className="hidden lg:grid relative h-9 w-9 place-items-center rounded-full border border-border bg-card"
               aria-label="Alerts"
             >
               <Bell className="h-4 w-4" />
@@ -242,7 +388,7 @@ export function AppShell({ children, title }: { children: ReactNode; title?: str
               </span>
             </Link>
             <div className="grid h-9 w-9 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-              {currentUser.avatarInitials}
+              {user?.avatarInitials || "AO"}
             </div>
           </div>
         </header>

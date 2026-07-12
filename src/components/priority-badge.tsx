@@ -34,8 +34,9 @@ export function StatusPill({ status }: { status: TaskStatus }) {
     overdue: "bg-destructive/10 text-destructive",
     pending: "bg-warning/15 text-warning-foreground",
     completed: "bg-success/15 text-success-foreground",
+    in_progress: "bg-warning/15 text-warning-foreground border border-warning/30 animate-pulse",
   };
-  const label = status.charAt(0).toUpperCase() + status.slice(1);
+  const label = status === "in_progress" ? "In Progress" : status.charAt(0).toUpperCase() + status.slice(1);
   return (
     <span className={cn("rounded-md px-2 py-0.5 text-xs font-medium", map[status])}>{label}</span>
   );

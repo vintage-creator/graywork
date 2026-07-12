@@ -10,7 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkOrdersRouteImport } from './routes/work-orders'
+import { Route as VisitorsRouteImport } from './routes/visitors'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SupportRouteImport } from './routes/support'
+import { Route as SignUpRouteImport } from './routes/sign-up'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as RoomsRouteImport } from './routes/rooms'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PersonnelRouteImport } from './routes/personnel'
+import { Route as MaintenanceRouteImport } from './routes/maintenance'
+import { Route as InviteGuestRouteImport } from './routes/invite-guest'
+import { Route as InventoryRouteImport } from './routes/inventory'
+import { Route as HousekeepingRouteImport } from './routes/housekeeping'
+import { Route as GuestsRouteImport } from './routes/guests'
+import { Route as GuestDashboardRouteImport } from './routes/guest-dashboard'
+import { Route as GatePortalRouteImport } from './routes/gate-portal'
 import { Route as CreateOrderRouteImport } from './routes/create-order'
 import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as IndexRouteImport } from './routes/index'
@@ -20,9 +34,79 @@ const WorkOrdersRoute = WorkOrdersRouteImport.update({
   path: '/work-orders',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VisitorsRoute = VisitorsRouteImport.update({
+  id: '/visitors',
+  path: '/visitors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SupportRoute = SupportRouteImport.update({
   id: '/support',
   path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignUpRoute = SignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomsRoute = RoomsRouteImport.update({
+  id: '/rooms',
+  path: '/rooms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonnelRoute = PersonnelRouteImport.update({
+  id: '/personnel',
+  path: '/personnel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaintenanceRoute = MaintenanceRouteImport.update({
+  id: '/maintenance',
+  path: '/maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteGuestRoute = InviteGuestRouteImport.update({
+  id: '/invite-guest',
+  path: '/invite-guest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryRoute = InventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HousekeepingRoute = HousekeepingRouteImport.update({
+  id: '/housekeeping',
+  path: '/housekeeping',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuestsRoute = GuestsRouteImport.update({
+  id: '/guests',
+  path: '/guests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuestDashboardRoute = GuestDashboardRouteImport.update({
+  id: '/guest-dashboard',
+  path: '/guest-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GatePortalRoute = GatePortalRouteImport.update({
+  id: '/gate-portal',
+  path: '/gate-portal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreateOrderRoute = CreateOrderRouteImport.update({
@@ -45,14 +129,42 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/alerts': typeof AlertsRoute
   '/create-order': typeof CreateOrderRoute
+  '/gate-portal': typeof GatePortalRoute
+  '/guest-dashboard': typeof GuestDashboardRoute
+  '/guests': typeof GuestsRoute
+  '/housekeeping': typeof HousekeepingRoute
+  '/inventory': typeof InventoryRoute
+  '/invite-guest': typeof InviteGuestRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/personnel': typeof PersonnelRoute
+  '/privacy': typeof PrivacyRoute
+  '/rooms': typeof RoomsRoute
+  '/sign-in': typeof SignInRoute
+  '/sign-up': typeof SignUpRoute
   '/support': typeof SupportRoute
+  '/terms': typeof TermsRoute
+  '/visitors': typeof VisitorsRoute
   '/work-orders': typeof WorkOrdersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/alerts': typeof AlertsRoute
   '/create-order': typeof CreateOrderRoute
+  '/gate-portal': typeof GatePortalRoute
+  '/guest-dashboard': typeof GuestDashboardRoute
+  '/guests': typeof GuestsRoute
+  '/housekeeping': typeof HousekeepingRoute
+  '/inventory': typeof InventoryRoute
+  '/invite-guest': typeof InviteGuestRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/personnel': typeof PersonnelRoute
+  '/privacy': typeof PrivacyRoute
+  '/rooms': typeof RoomsRoute
+  '/sign-in': typeof SignInRoute
+  '/sign-up': typeof SignUpRoute
   '/support': typeof SupportRoute
+  '/terms': typeof TermsRoute
+  '/visitors': typeof VisitorsRoute
   '/work-orders': typeof WorkOrdersRoute
 }
 export interface FileRoutesById {
@@ -60,20 +172,86 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/alerts': typeof AlertsRoute
   '/create-order': typeof CreateOrderRoute
+  '/gate-portal': typeof GatePortalRoute
+  '/guest-dashboard': typeof GuestDashboardRoute
+  '/guests': typeof GuestsRoute
+  '/housekeeping': typeof HousekeepingRoute
+  '/inventory': typeof InventoryRoute
+  '/invite-guest': typeof InviteGuestRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/personnel': typeof PersonnelRoute
+  '/privacy': typeof PrivacyRoute
+  '/rooms': typeof RoomsRoute
+  '/sign-in': typeof SignInRoute
+  '/sign-up': typeof SignUpRoute
   '/support': typeof SupportRoute
+  '/terms': typeof TermsRoute
+  '/visitors': typeof VisitorsRoute
   '/work-orders': typeof WorkOrdersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/alerts' | '/create-order' | '/support' | '/work-orders'
+  fullPaths:
+    | '/'
+    | '/alerts'
+    | '/create-order'
+    | '/gate-portal'
+    | '/guest-dashboard'
+    | '/guests'
+    | '/housekeeping'
+    | '/inventory'
+    | '/invite-guest'
+    | '/maintenance'
+    | '/personnel'
+    | '/privacy'
+    | '/rooms'
+    | '/sign-in'
+    | '/sign-up'
+    | '/support'
+    | '/terms'
+    | '/visitors'
+    | '/work-orders'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/alerts' | '/create-order' | '/support' | '/work-orders'
+  to:
+    | '/'
+    | '/alerts'
+    | '/create-order'
+    | '/gate-portal'
+    | '/guest-dashboard'
+    | '/guests'
+    | '/housekeeping'
+    | '/inventory'
+    | '/invite-guest'
+    | '/maintenance'
+    | '/personnel'
+    | '/privacy'
+    | '/rooms'
+    | '/sign-in'
+    | '/sign-up'
+    | '/support'
+    | '/terms'
+    | '/visitors'
+    | '/work-orders'
   id:
     | '__root__'
     | '/'
     | '/alerts'
     | '/create-order'
+    | '/gate-portal'
+    | '/guest-dashboard'
+    | '/guests'
+    | '/housekeeping'
+    | '/inventory'
+    | '/invite-guest'
+    | '/maintenance'
+    | '/personnel'
+    | '/privacy'
+    | '/rooms'
+    | '/sign-in'
+    | '/sign-up'
     | '/support'
+    | '/terms'
+    | '/visitors'
     | '/work-orders'
   fileRoutesById: FileRoutesById
 }
@@ -81,7 +259,21 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AlertsRoute: typeof AlertsRoute
   CreateOrderRoute: typeof CreateOrderRoute
+  GatePortalRoute: typeof GatePortalRoute
+  GuestDashboardRoute: typeof GuestDashboardRoute
+  GuestsRoute: typeof GuestsRoute
+  HousekeepingRoute: typeof HousekeepingRoute
+  InventoryRoute: typeof InventoryRoute
+  InviteGuestRoute: typeof InviteGuestRoute
+  MaintenanceRoute: typeof MaintenanceRoute
+  PersonnelRoute: typeof PersonnelRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RoomsRoute: typeof RoomsRoute
+  SignInRoute: typeof SignInRoute
+  SignUpRoute: typeof SignUpRoute
   SupportRoute: typeof SupportRoute
+  TermsRoute: typeof TermsRoute
+  VisitorsRoute: typeof VisitorsRoute
   WorkOrdersRoute: typeof WorkOrdersRoute
 }
 
@@ -94,11 +286,109 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkOrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/visitors': {
+      id: '/visitors'
+      path: '/visitors'
+      fullPath: '/visitors'
+      preLoaderRoute: typeof VisitorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/support': {
       id: '/support'
       path: '/support'
       fullPath: '/support'
       preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-up': {
+      id: '/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof SignUpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rooms': {
+      id: '/rooms'
+      path: '/rooms'
+      fullPath: '/rooms'
+      preLoaderRoute: typeof RoomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personnel': {
+      id: '/personnel'
+      path: '/personnel'
+      fullPath: '/personnel'
+      preLoaderRoute: typeof PersonnelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maintenance': {
+      id: '/maintenance'
+      path: '/maintenance'
+      fullPath: '/maintenance'
+      preLoaderRoute: typeof MaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite-guest': {
+      id: '/invite-guest'
+      path: '/invite-guest'
+      fullPath: '/invite-guest'
+      preLoaderRoute: typeof InviteGuestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory': {
+      id: '/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof InventoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/housekeeping': {
+      id: '/housekeeping'
+      path: '/housekeeping'
+      fullPath: '/housekeeping'
+      preLoaderRoute: typeof HousekeepingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guests': {
+      id: '/guests'
+      path: '/guests'
+      fullPath: '/guests'
+      preLoaderRoute: typeof GuestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guest-dashboard': {
+      id: '/guest-dashboard'
+      path: '/guest-dashboard'
+      fullPath: '/guest-dashboard'
+      preLoaderRoute: typeof GuestDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gate-portal': {
+      id: '/gate-portal'
+      path: '/gate-portal'
+      fullPath: '/gate-portal'
+      preLoaderRoute: typeof GatePortalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/create-order': {
@@ -129,9 +419,33 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AlertsRoute: AlertsRoute,
   CreateOrderRoute: CreateOrderRoute,
+  GatePortalRoute: GatePortalRoute,
+  GuestDashboardRoute: GuestDashboardRoute,
+  GuestsRoute: GuestsRoute,
+  HousekeepingRoute: HousekeepingRoute,
+  InventoryRoute: InventoryRoute,
+  InviteGuestRoute: InviteGuestRoute,
+  MaintenanceRoute: MaintenanceRoute,
+  PersonnelRoute: PersonnelRoute,
+  PrivacyRoute: PrivacyRoute,
+  RoomsRoute: RoomsRoute,
+  SignInRoute: SignInRoute,
+  SignUpRoute: SignUpRoute,
   SupportRoute: SupportRoute,
+  TermsRoute: TermsRoute,
+  VisitorsRoute: VisitorsRoute,
   WorkOrdersRoute: WorkOrdersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
